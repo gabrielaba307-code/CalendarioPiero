@@ -44,6 +44,13 @@ main{container-type:inline-size}
 .progress{width:100%;height:.85rem;appearance:none;border:1px solid #a34b51;border-radius:2rem;overflow:hidden;background:#fff1d8;color:#234c35}
 .progress::-webkit-progress-bar{background:#fff1d8}.progress::-webkit-progress-value{background:#234c35;border-radius:2rem}.progress::-moz-progress-bar{background:#234c35;border-radius:2rem}
 .preview{background:#233e2c;color:#fff3dd;border:3px double #fff3dd;border-radius:.65rem;padding:.45rem .7rem;white-space:nowrap}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:2.1cqw}
+.door{display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;padding:1.25cqw 0 .65cqw;border-width:1px;border-radius:2.3cqw}
+.door-number{font-size:5.65cqw;letter-spacing:-.055em}
+.figurine{z-index:1;font-size:8.5cqw;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 .55cqw .25cqw #481d2438)}
+.flake,.sparkle,.glint{position:absolute;line-height:1;pointer-events:none}
+.flake{top:14%;left:8%;font-size:2.65cqw}.sparkle{bottom:13%;right:7%;font-size:2.9cqw}.glint{top:39%;left:13%;font-size:1.75cqw;opacity:.65}
+.door-badge{z-index:2;right:-.5cqw;width:3.2cqw;height:3.2cqw;border-width:1px;font-size:1.85cqw}
 @media(max-width:430px){.bar{gap:.35rem}.preview{padding:.4rem}}
 </style>
 <main>
@@ -153,6 +160,7 @@ function renderCalendar() {
       + '<span class="door-number">' + String(day).padStart(2,'0') + '</span>'
       + '<span class="figurine" aria-hidden="true">' + figurines[index] + '</span>'
       + '<span class="sparkle" aria-hidden="true">✦</span>'
+      + '<span class="glint" aria-hidden="true">✧</span>'
       + (wasOpened ? '' : '<span class="door-badge" aria-hidden="true">' + badge + '</span>');
     if (available) button.addEventListener('click', () => showEnvelope(day));
     grid.append(button);
