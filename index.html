@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un diciembre contigo · Piero</title>
+<style>
+:root{color-scheme:dark;font-family:Georgia,serif;color:#f7ebd1;background:#142820}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#304b3a,transparent 72%)}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #dba858;outline-offset:4px}
+main{width:min(940px,92%);margin:auto;padding:3rem 0 4rem}header{text-align:center;padding:1rem 0 2.6rem}h1{font-weight:400;font-size:clamp(2.8rem,8vw,5.4rem);line-height:1;margin:.8rem 0}header p{line-height:1.6;margin:.6rem auto;max-width:34rem}.star{color:#e7bc79;font-size:1.8rem}.subtitle{font-style:italic;color:#ebca93;font-size:1.3rem}
+.bar{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:1rem}.bar p{margin:0}.preview{background:transparent;color:inherit;border:1px solid #a68857;border-radius:4px;padding:.5rem .75rem}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.55rem,2vw,1rem)}
+.envelope{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.46;border:1px solid #ffffff45;border-radius:4px;background:#e6d4ae;color:#513122;box-shadow:0 6px 12px #080e0b66;text-align:left;transition:transform .2s}.envelope:hover{transform:translateY(-3px)}.envelope.red{background:#832d32;color:#fff1da}.envelope.green{background:#355245;color:#fff1da}.envelope::before{content:'';position:absolute;inset:0;background:#0003;clip-path:polygon(0 0,100% 0,50% 64%);z-index:-1}.envelope::after{content:'';position:absolute;inset:0;background:#fff2;clip-path:polygon(0 100%,50% 37%,100% 100%);z-index:-1}.number{position:absolute;left:12%;top:16%;font-size:clamp(1.1rem,4vw,1.65rem);font-style:italic}.seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#a34643;color:#fff0d1;border:2px double #e9a18a;border-radius:50%;width:1.65rem;height:1.65rem;box-shadow:0 2px 4px #0005}.opened .seal{background:#3d624a}.sprig{position:absolute;right:8%;bottom:8%;font-size:1.05rem}.future .sprig{opacity:.8}
+dialog{width:min(30rem,90vw);max-height:88vh;border:1px solid #bba472;border-radius:6px;padding:0;background:#f5ead3;color:#53382d;box-shadow:0 25px 70px #0008;text-align:center}dialog::backdrop{background:#091610c9;backdrop-filter:blur(5px)}.panel{padding:2.7rem clamp(1.3rem,6vw,3rem) 2rem}.close{position:absolute;top:.65rem;right:.65rem}.close,.action{color:inherit;background:transparent;border:1px solid #a48e72;border-radius:4px;padding:.5rem .85rem}.close{padding:.25rem .55rem}.action:hover,.close:hover{background:#d7c2a55e}.panel h2{font-weight:400;color:#733c39;font-size:clamp(1.8rem,6vw,2.5rem);margin:.7rem 0}.date,.sign{color:#6c5140}.letter{font-size:1.15rem;line-height:1.65;text-align:left}.sign{font-style:italic;margin:1.4rem 0}.stage{display:block;border:0;background:transparent;color:inherit;margin:1.2rem auto 0;padding:0;width:min(100%,16rem)}.paper{position:relative;z-index:1;background:#fff8e7;box-shadow:0 4px 14px #53382d25;display:block;margin:auto;width:82%;padding:1rem;font-style:italic;animation:rise .55s both}.pocket{display:grid;place-items:center;background:#ddc394;height:6.5rem;margin-top:-.8rem;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);color:#703833;font-size:1.6rem}.hint{margin:1rem 0}.status{min-height:1.5em;color:#f2d7a7;text-align:center}@keyframes rise{from{transform:translateY(2rem);opacity:.2}to{transform:translateY(0);opacity:1}}@media(max-width:680px){.grid{grid-template-columns:repeat(3,1fr)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;background:#f8b9ca;color:#552533;font-family:"Trebuchet MS",sans-serif}
+body{background:radial-gradient(circle at 12px 12px,#fff5 1.5px,transparent 2px) 0 0/29px 29px,linear-gradient(140deg,#ffe4ec,#f8b9ca 58%,#ffd4df)}
+main{width:min(860px,94%);padding:1.5rem 0 3rem}
+header{padding:1.4rem 1rem 2rem;background:#fff1e4;border-radius:2rem;border:2px dashed #d3778d;margin-bottom:1rem;box-shadow:0 5px 0 #d87d942e}
+h1{font:700 clamp(2.5rem,7vw,4.6rem)/1.03 Georgia,serif;color:#a5183d}
+.star{font-size:1.65rem;color:#a5183d;letter-spacing:.45rem}
+.subtitle{color:#216044;font-weight:bold}.preview{border-color:#a53956;background:#fff1e4}.bar{font-size:.94rem}
+.grid{gap:clamp(.45rem,1.5vw,.9rem)}
+.door{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;isolation:isolate;aspect-ratio:.78;border:2px dashed currentColor;border-radius:1rem;background:#fff3dd;color:#94203b;box-shadow:0 4px 0 #93324933;transition:transform .2s;padding:.2rem;min-width:0}
+.door.red{background:#ae1b39;color:#fff4df}.door.green{background:#195640;color:#fff4df}.door.pink{background:#ffd2df}
+.door:enabled:hover{transform:translateY(-4px) rotate(-2deg)}.door:disabled{cursor:default;opacity:.8}
+.door-number{font:bold clamp(1.35rem,4vw,2.45rem)/1 Georgia,serif}
+.figurine{font-size:clamp(1.8rem,5.8vw,3.9rem);line-height:1.1;filter:drop-shadow(0 3px 1px #481d242c)}
+.flake,.sparkle{position:absolute;font-size:clamp(.64rem,1.7vw,1.15rem);opacity:.82}.flake{top:12%;left:8%}.sparkle{bottom:12%;right:8%}
+.door-badge{position:absolute;right:-.18rem;top:42%;background:#932443;color:#fff4df;border:2px solid #fff4df;border-radius:50%;display:grid;place-items:center;width:1.35rem;height:1.35rem;font-size:.76rem}
+.door:disabled .door-badge{background:#fff0e1;color:#552533}.door.opened{outline:2px solid #fff3dd;outline-offset:-6px;box-shadow:inset 0 4px 10px #55253344}
+dialog{background:#fff1e1;color:#552533;border:2px dashed #bd526f;border-radius:1.45rem}.panel h2{color:#a5183d}.panel .letter{text-align:center}.close,.action{border-color:#b64d69}.date,.sign{color:#75505a}.panel-figure{display:block;font-size:3.4rem;margin:.25rem 0}.stage{border:2px dashed #bd526f;border-radius:1rem;background:#ffd2df;padding:1rem;color:#8f2341}.paper{background:none;box-shadow:none;width:auto;padding:0;font-weight:bold}.stage .panel-figure{animation:rise .55s both}
+main{container-type:inline-size}
+.holiday-header{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.22;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8.4cqw 0 0;margin:0 0 .9rem;border:0;border-radius:0;background:none;box-shadow:none;color:#741c2c}
+.paper-edge{position:absolute;z-index:-2;inset:0;width:100%;height:100%;overflow:visible}
+.holiday-header h1{font-size:10.2cqw;line-height:.89;letter-spacing:-.055em;margin:0;color:#80162a}
+.holiday-header .subtitle{display:flex;align-items:center;gap:2.2cqw;font-family:"Segoe Script","Brush Script MT",cursive;font-size:4.65cqw;font-weight:400;line-height:1.16;margin:1.3cqw 0 0;color:#2c513b}
+.holiday-header .subtitle::before,.holiday-header .subtitle::after{content:"";width:9cqw;height:1px;background:#a6464e}
+.holiday-header .intro{font:400 2.95cqw/1.25 Georgia,serif;margin:.8cqw 0 0;max-width:90%}
+.ribbon,.branch,.footer-sprig,.header-star{position:absolute;pointer-events:none}
+.ribbon{top:-.7cqw;left:50%;transform:translateX(-50%);width:43%;height:8.3cqw}
+.branch{z-index:-1;top:6%;left:1.5%;width:17%;height:49%;color:#3f583c;transform:rotate(-12deg);transform-origin:top left}.branch.right{left:auto;right:1.5%;transform:scaleX(-1) rotate(-12deg);transform-origin:top right}
+.footer-sprig{bottom:1%;left:50%;transform:translateX(-50%);width:43%;height:6.7cqw}
+.header-star{font-size:3.6cqw;top:46%}.header-star.left{left:18%}.header-star.right{right:18%}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(.35rem,2vw,1rem);font:700 clamp(.82rem,2.5vw,1.2rem) Georgia,serif;color:#741c2c}
+.progress{width:100%;height:.85rem;appearance:none;border:1px solid #a34b51;border-radius:2rem;overflow:hidden;background:#fff1d8;color:#234c35}
+.progress::-webkit-progress-bar{background:#fff1d8}.progress::-webkit-progress-value{background:#234c35;border-radius:2rem}.progress::-moz-progress-bar{background:#234c35;border-radius:2rem}
+.preview{background:#233e2c;color:#fff3dd;border:3px double #fff3dd;border-radius:.65rem;padding:.45rem .7rem;white-space:nowrap}
+@media(max-width:430px){.bar{gap:.35rem}.preview{padding:.4rem}}
+</style>
+<main>
+<header class="holiday-header">
+  <svg class="paper-edge" viewBox="0 0 600 270" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="cream-paper"><stop stop-color="#fff5e2"/><stop offset="1" stop-color="#ffe7ca"/></radialGradient>
+    </defs>
+    <path fill="url(#cream-paper)" stroke="#af535d" vector-effect="non-scaling-stroke" d="M22 34 Q11 8 42 17 Q57 -1 77 14 Q97 1 118 15 Q142 -1 165 14 Q188 0 211 14 Q235 1 259 14 Q282 1 306 14 Q330 1 354 14 Q378 1 401 14 Q425 -1 450 14 Q472 1 495 14 Q519 0 541 15 Q562 0 576 17 Q599 14 592 39 Q605 55 592 74 Q605 91 592 109 Q605 127 592 145 Q605 163 592 182 Q605 200 592 219 Q602 248 577 248 Q563 269 540 252 Q518 270 494 253 Q471 269 450 253 Q425 270 401 253 Q378 269 354 253 Q330 270 306 253 Q282 269 259 253 Q236 269 212 253 Q188 269 165 253 Q142 269 118 253 Q96 270 77 253 Q52 269 41 249 Q13 253 19 224 Q1 207 15 188 Q1 172 15 152 Q1 133 15 116 Q1 98 15 80 Q1 58 22 34Z"/>
+  </svg>
+  <svg class="ribbon" viewBox="0 0 280 63" aria-hidden="true">
+    <g fill="none" stroke="#97293e" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="2" d="M6 39C48 2 75 60 134 16c-22 16-18 33-33 44M274 39c-42-37-69 21-128-23 22 16 18 33 33 44"/>
+      <path stroke-width="5" d="M138 16C113-5 88-3 89 11c1 14 26 15 49 5Zm4 0c25-21 50-19 49-5-1 14-26 15-49 5Z"/>
+    </g><circle cx="140" cy="16" r="6" fill="#97293e"/>
+  </svg>
+  <svg class="branch" viewBox="0 0 150 140" aria-hidden="true">
+    <defs><g id="pine">
+      <path fill="none" stroke="currentColor" stroke-width="2" d="M8 128Q21 54 124 17M19 91L9 49m14 34L51 49M33 70L29 30m9 36L78 42M51 54L52 19m8 28L98 37M79 36L89 12m7 17l37-2"/>
+      <path fill="none" stroke="currentColor" stroke-width="1" d="M10 53l-5-11m8 23L3 55m14 17L7 67m19 8l20-21m-16 15 24-9m-24 2-11-22m13 16 8-25m4 31 18-17m-11 12 30-7M52 46l-9-19m11 14 12-18m-4 22 28 3M79 35l-2-17m7 14 17-15m4 12 25-9"/>
+      <g fill="#a8273b"><circle cx="25" cy="94" r="4"/><circle cx="35" cy="91" r="4"/><circle cx="30" cy="103" r="4"/><circle cx="105" cy="38" r="4"/><circle cx="114" cy="42" r="4"/><circle cx="114" cy="32" r="4"/></g>
+    </g></defs><use href="#pine"/>
+  </svg>
+  <svg class="branch right" viewBox="0 0 150 140" aria-hidden="true"><use href="#pine"/></svg>
+  <span class="header-star left" aria-hidden="true">✴</span><span class="header-star right" aria-hidden="true">✴</span>
+  <h1>Un diciembre<br>contigo</h1>
+  <p class="subtitle">Para Piero, mi Amor</p>
+  <p class="intro">Abre una ventanita cada día hasta Navidad y descubre tu pista.</p>
+  <svg class="footer-sprig" viewBox="0 0 280 45" aria-hidden="true">
+    <path d="M4 28C9 5 53 11 104 30m172-2c-5-23-49-17-100 2" fill="none" stroke="#97293e" stroke-width="2"/>
+    <g color="#3f583c"><use href="#pine" transform="translate(70 46) scale(.48 -.36)"/><use href="#pine" transform="translate(210 46) scale(-.48 -.36)"/></g>
+    <path fill="#714633" d="M140 4c-10 6-14 19-10 27 4 8 16 8 20 0 4-8 0-21-10-27Z"/>
+    <path fill="none" stroke="#e8bc8f" d="m136 13 4 3 4-3m-10 7 6 4 6-4m-8 10 2 2 3-2"/>
+  </svg>
+</header>
+<div class="bar"><p id="count"></p><progress class="progress" id="progress" aria-label="Ventanitas abiertas" max="24" value="0"></progress><button class="preview" id="preview" type="button">Ver primera ventanita</button></div>
+<div class="grid" id="grid" aria-label="Ventanitas del 1 al 24 de diciembre"></div>
+</main>
+<dialog id="dialog" aria-labelledby="heading"><button class="close" id="close" aria-label="Cerrar">×</button><div class="panel" id="panel"></div></dialog>
+<script>
+const letters = [
+  ['Dos asientos','Amor, cuando se apaguen las luces,\nla historia empieza en la pantalla.\nHay dos asientos esperándonos.\n¿A dónde te llevo?'],
+  ['¿Nieve en diciembre?','Amor, si hay copitos en tu pelo\ny ni siquiera empezó a nevar,\nte dejé algo que hace espuma\ny los invita a marchar.'],
+  ['Un besito dulce','Amor, me derrito en tu boca\ny vengo de La Ibérica.\nSoy chiquito y dulce.\n¿Adivinas qué soy?'],
+  ['Hoy te invito','Te debo algo rico. Tú eliges si es dulce o salado.'],
+  ['Cuando me río contigo','Me encanta que contigo una conversación cualquiera pueda terminar en un ataque de risa.'],
+  ['Una canción para nosotros','Hoy quiero que elijas una canción que te recuerde a nosotros. La escuchamos juntos.'],
+  ['Un abrazo pendiente','Guárdame un abrazo largo para la próxima vez que nos veamos.'],
+  ['Nuestra primera impresión','¿Qué pensaste de mí la primera vez que me viste? Hoy quiero escuchar tu versión.'],
+  ['Una vuelta contigo','Salgamos a caminar y a comprar algo rico por el camino.'],
+  ['El chat de hoy','Mándame el meme más absurdo que tengas guardado. Yo te mando el mío.'],
+  ['Volvamos ahí','¿A qué lugar de una cita nuestra te gustaría volver? Ese puede ser nuestro próximo plan.'],
+  ['Desayuno para dos','Vale por un desayuno juntos. Tú eliges el menú.'],
+  ['Una foto nueva','La próxima vez que nos veamos, quiero que nos tomemos una foto de esas que salen sin posar.'],
+  ['Gracias, Amor','Gracias por esos ratitos en los que puedo contarte cualquier cosa y sentirme a gusto contigo.'],
+  ['Elige nuestra cita','Elige entre una noche de juegos y una tarde de postre. La otra queda pendiente.'],
+  ['Tres canciones','Pongamos tres canciones cada uno y escuchemos qué tal queda nuestra mini playlist.'],
+  ['La última mordida','Te guardo la última mordida de algo rico. Este correo sirve como prueba.'],
+  ['Un día para repetir','Si pudieras repetir un día que pasamos juntos este año, ¿cuál sería?'],
+  ['Solo nosotros','Hoy quiero que me recuerdes un chiste que solo nosotros entendemos.'],
+  ['Cocinemos algo','Amor, escojamos una receta y hagámosla juntos. Si sale rara, igual la probamos.'],
+  ['Algo que quiero guardar','De este año me quiero llevar las ganas de seguir haciendo planes contigo, hasta los más sencillos.'],
+  ['Un ratito para los dos','Te invito a una tarde para conversar, comer algo rico y dejar los celulares a un lado.'],
+  ['Casi Navidad','Mañana queda el último sobre. Hoy solo quería decirte que me alegra pasar diciembre pensando en ti.'],
+  ['Feliz Navidad, Amor','Piero, gracias por acompañarme este diciembre, sobre por sobre. Mi plan favorito sigue siendo pasar tiempo contigo. Feliz Navidad, Amor.']
+];
+const storageKey = 'piero-adviento-2026';
+const limaDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Lima', year: 'numeric', month: 'numeric', day: 'numeric'
+});
+let lastRenderedDay;
+const figurines = ['🦌', '🐧', '🍫', '⛄', '🎄', '🐼', '💗', '🧸', '🎁', '🍬', '🦄', '☕', '🐻', '💌', '🧤', '🎀', '🐱', '🍪', '📕', '🔔', '💕', '🧣', '🌟', '🎅'];
+const doorColors = ['red', 'pink', 'green', 'cream', 'pink', 'red', 'cream', 'green'];
+const grid = document.querySelector('#grid');
+const dialog = document.querySelector('#dialog');
+const panel = document.querySelector('#panel');
+let opened = new Set();
+try { opened = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+
+function getLastAvailableDay() {
+  const date = Object.fromEntries(limaDate.formatToParts(new Date()).map(({type, value}) => [type, Number(value)]));
+  const {year, month, day} = date;
+  if (year > 2026) return 24;
+  if (year < 2026 || month < 12) return 0;
+  return Math.min(day, 24);
+}
+
+function renderCalendar() {
+  const lastAvailableDay = getLastAvailableDay();
+  lastRenderedDay = lastAvailableDay;
+  const openedCount = [...opened].filter(day => day <= lastAvailableDay).length;
+  document.querySelector('#count').textContent = openedCount + ' de 24 abiertas';
+  document.querySelector('#progress').value = openedCount;
+  grid.replaceChildren();
+  letters.forEach((_, index) => {
+    const day = index + 1;
+    const button = document.createElement('button');
+    const color = doorColors[index % doorColors.length];
+    const available = day <= lastAvailableDay;
+    const wasOpened = available && opened.has(day);
+    button.type = 'button';
+    button.className = 'door ' + color + (wasOpened ? ' opened' : '');
+    button.disabled = !available;
+    button.setAttribute('aria-label', day + ' de diciembre, ' + (available ? (wasOpened ? 'abierto' : 'sin abrir') : 'bloqueado'));
+    const badge = available ? '♡' : '🔒';
+    button.innerHTML = '<span class="flake" aria-hidden="true">❄</span>'
+      + '<span class="door-number">' + String(day).padStart(2,'0') + '</span>'
+      + '<span class="figurine" aria-hidden="true">' + figurines[index] + '</span>'
+      + '<span class="sparkle" aria-hidden="true">✦</span>'
+      + (wasOpened ? '' : '<span class="door-badge" aria-hidden="true">' + badge + '</span>');
+    if (available) button.addEventListener('click', () => showEnvelope(day));
+    grid.append(button);
+  });
+}
+
+function showEnvelope(day, preview = false) {
+  panel.innerHTML = '<h2 id="heading">Para ti, Amor</h2><button type="button" class="stage"><span class="panel-figure" aria-hidden="true">' + figurines[day - 1] + '</span><span class="paper">Leer la pista</span></button>';
+  panel.querySelector('.stage').addEventListener('click', () => showLetter(day));
+  dialog.showModal();
+  if (!preview) {
+    opened.add(day);
+    try { localStorage.setItem(storageKey, JSON.stringify([...opened])); } catch {}
+  }
+}
+
+function showLetter(day) {
+  const [title, message] = letters[day - 1];
+  panel.innerHTML = '<div class="date"></div><h2 id="heading"></h2><p class="letter"></p><p class="sign">♡<br>Con amor</p><button class="action" type="button">Volver al calendario</button>';
+  panel.querySelector('.date').textContent = day + ' de diciembre';
+  panel.querySelector('h2').textContent = title;
+  panel.querySelector('.letter').textContent = message;
+  panel.querySelector('.letter').style.whiteSpace = 'pre-line';
+  const back = panel.querySelector('.action');
+  back.addEventListener('click', () => dialog.close());
+  back.focus();
+}
+
+document.querySelector('#close').addEventListener('click', () => dialog.close());
+document.querySelector('#preview').addEventListener('click', () => showEnvelope(1, true));
+dialog.addEventListener('close', renderCalendar);
+renderCalendar();
+
+function refreshAvailability() {
+  if (getLastAvailableDay() !== lastRenderedDay) renderCalendar();
+}
+
+setInterval(refreshAvailability, 1000);
+document.addEventListener('visibilitychange', refreshAvailability);
+</script>
+</html>
